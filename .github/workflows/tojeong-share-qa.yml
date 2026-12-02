@@ -1,0 +1,24 @@
+name: Validate Tojeong Kakao shared result URLs
+on:
+  push:
+    branches:
+      - 'fix/tojeong-kakao-share-landing-20261202'
+    paths:
+      - 'saju/**'
+      - 'tests/tojeong-share-links.test.js'
+      - '.github/workflows/tojeong-share-qa.yml'
+  pull_request:
+    paths:
+      - 'saju/**'
+      - 'tests/tojeong-share-links.test.js'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/tojeong-share-links.test.js
